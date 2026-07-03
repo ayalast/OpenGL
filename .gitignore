@@ -1,0 +1,37 @@
+# Visual Studio build artifacts
+.vs/
+x64/
+Debug/
+Release/
+**/x64/
+**/Debug/
+**/Release/
+*.obj
+
+# Binary assets (too large for code import; not source)
+OpenGL/model/
+OpenGL/textures/
+*.ipch
+*.ipdb
+*.iobj
+*.pdb
+*.idb
+*.ilk
+*.exe
+*.log
+*.tlog
+*.lastbuildstate
+*.recipe
+*.suo
+*.user
+*.vsidx
+*.db
+*.bin
+*.dll
+*.lib
+
+# Backup files
+*.bak_*
+*.bak
+
+UpgradeLog.htm

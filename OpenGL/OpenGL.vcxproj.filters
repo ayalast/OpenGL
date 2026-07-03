@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <ItemGroup>
+    <Filter Include="Archivos de origen">
+      <UniqueIdentifier>{11111111-1111-1111-1111-111111111111}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Archivos de encabezado">
+      <UniqueIdentifier>{22222222-2222-2222-2222-222222222222}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="shaders">
+      <UniqueIdentifier>{33333333-3333-3333-3333-333333333333}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="textures">
+      <UniqueIdentifier>{44444444-4444-4444-4444-444444444444}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\OpenGL_Stuff\Library\glad.c">
+      <Filter>Archivos de origen</Filter>
+    </ClCompile>
+    <ClCompile Include="Tarea_B2T4.cpp">
+      <Filter>Archivos de origen</Filter>
+    </ClCompile>
+    <ClCompile Include="C3_Exercise_16_Load3DModel_Task1.cpp">
+      <Filter>Archivos de origen</Filter>
+    </ClCompile>
+    <None Include="C3_Exercise_16_Load3DModel_Task2.cpp">
+      <Filter>Archivos de origen</Filter>
+    </None>
+    <None Include="C3_Exercise_16_Load3DModel_Task3.cpp">
+      <Filter>Archivos de origen</Filter>
+    </None>
+    <None Include="C3_Exercise_15_LCaster_Task1.cpp">
+      <Filter>Archivos de origen</Filter>
+    </None>
+    <ClCompile Include="..\..\..\Users\ASUS ROG\Downloads\C3 PREN 32 1BasicLighting-20260623\C3_Exercise_13_Colors_Task2.cpp">
+      <Filter>Archivos de origen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\Users\ASUS ROG\Downloads\C3 PREN 32 1BasicLighting-20260623\C3_Exercise_13_Colors_Task3.cpp">
+      <Filter>Archivos de origen</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\OpenGL_Stuff\include\learnopengl\camera.h">
+      <Filter>Archivos de encabezado</Filter>
+    </ClInclude>
+    <ClInclude Include="..\OpenGL_Stuff\include\learnopengl\mesh.h">
+      <Filter>Archivos de encabezado</Filter>
+    </ClInclude>
+    <ClInclude Include="..\OpenGL_Stuff\include\learnopengl\model.h">
+      <Filter>Archivos de encabezado</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="C3_Exercise_15_LCaster_Task2.cpp">
+      <Filter>Archivos de origen</Filter>
+    </None>
+    <None Include="C3_Exercise_15_LCaster_Task3.cpp">
+      <Filter>Archivos de origen</Filter>
+    </None>
+    <None Include="C3_Exercise_15_LCaster_Task4.cpp">
+      <Filter>Archivos de origen</Filter>
+    </None>
+    <ClCompile Include="C3_Exercise_15_LCaster_Task5.cpp">
+      <Filter>Archivos de origen</Filter>
+    </ClCompile>
+    <None Include="C3_Exercise_15_LCaster_Task5_plus.cpp">
+      <Filter>Archivos de origen</Filter>
+    </None>
+    <None Include="shaders\shader_exercise16_mloading.vs">
+      <Filter>shaders</Filter>
+    </None>
+    <None Include="shaders\shader_exercise16_mloading.fs">
+      <Filter>shaders</Filter>
+    </None>
+    <None Include="shaders\shader_exercise15_lightcube.fs">
+      <Filter>shaders</Filter>
+    </None>
+    <None Include="shaders\shader_exercise15_lightcube.vs">
+      <Filter>shaders</Filter>
+    </None>
+    <None Include="shaders\shader_exercise15t1_casters.fs">
+      <Filter>shaders</Filter>
+    </None>
+    <None Include="shaders\shader_exercise15t1_casters.vs">
+      <Filter>shaders</Filter>
+    </None>
+    <None Include="shaders\shader_exercise15t2_casters.fs">
+      <Filter>shaders</Filter>
+    </None>
+    <None Include="shaders\shader_exercise15t2_casters.vs">
+      <Filter>shaders</Filter>
+    </None>
+    <None Include="shaders\shader_exercise15t3_casters.fs">
+      <Filter>shaders</Filter>
+    </None>
+    <None Include="shaders\shader_exercise15t3_casters.vs">
+      <Filter>shaders</Filter>
+    </None>
+    <None Include="shaders\shader_exercise15t4_casters.fs">
+      <Filter>shaders</Filter>
+    </None>
+    <None Include="shaders\shader_exercise15t4_casters.vs">
+      <Filter>shaders</Filter>
+    </None>
+    <None Include="shaders\shader_exercise15t5_casters.fs">
+      <Filter>shaders</Filter>
+    </None>
+    <None Include="shaders\shader_exercise15t5_casters.vs">
+      <Filter>shaders</Filter>
+    </None>
+    <None Include="shaders\shader_b2t3_minecraft.vs">
+      <Filter>shaders</Filter>
+    </None>
+    <None Include="shaders\shader_b2t3_minecraft.fs">
+      <Filter>shaders</Filter>
+    </None>
+    <None Include="..\..\..\Users\ASUS ROG\Downloads\C3 PREN 32 1BasicLighting-20260623\shaders\shader_exercise13_lightcube.fs">
+      <Filter>shaders</Filter>
+    </None>
+    <None Include="..\..\..\Users\ASUS ROG\Downloads\C3 PREN 32 1BasicLighting-20260623\shaders\shader_exercise13_lightcube.vs">
+      <Filter>shaders</Filter>
+    </None>
+    <None Include="..\..\..\Users\ASUS ROG\Downloads\C3 PREN 32 1BasicLighting-20260623\shaders\shader_exercise13t2_colors.fs">
+      <Filter>shaders</Filter>
+    </None>
+    <None Include="..\..\..\Users\ASUS ROG\Downloads\C3 PREN 32 1BasicLighting-20260623\shaders\shader_exercise13t2_colors.vs">
+      <Filter>shaders</Filter>
+    </None>
+    <None Include="..\..\..\Users\ASUS ROG\Downloads\C3 PREN 32 1BasicLighting-20260623\shaders\shader_exercise13t3_colors.fs">
+      <Filter>shaders</Filter>
+    </None>
+    <None Include="..\..\..\Users\ASUS ROG\Downloads\C3 PREN 32 1BasicLighting-20260623\shaders\shader_exercise13t3_colors.vs">
+      <Filter>shaders</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="textures\awesomeface.png">
+      <Filter>textures</Filter>
+    </Image>
+    <Image Include="textures\container.jpg">
+      <Filter>textures</Filter>
+    </Image>
+    <Image Include="textures\container2.png">
+      <Filter>textures</Filter>
+    </Image>
+    <Image Include="textures\container2_specular.png">
+      <Filter>textures</Filter>
+    </Image>
+    <Image Include="textures\matrix.jpg">
+      <Filter>textures</Filter>
+    </Image>
+    <Image Include="textures\b2t3_model_fry_texture3.png">
+      <Filter>textures</Filter>
+    </Image>
+    <Image Include="textures\b2t3_model_homer_texture7.png">
+      <Filter>textures</Filter>
+    </Image>
+    <Image Include="textures\b2t3_floor_custom_minecraft_block.png">
+      <Filter>textures</Filter>
+    </Image>
+    <Image Include="textures\b2t3_floor_custom_papercraft_clean.png">
+      <Filter>textures</Filter>
+    </Image>
+  </ItemGroup>
+</Project>

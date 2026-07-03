@@ -1,0 +1,6 @@
+B2T3 start - working directory OK if shaders/ and textures/ exist here
+GLFW window created OK
+GLAD initialized OK
+Textures loaded IDs floor=1 fry=2 homer=3
+Entered render loop
+Exited render loop frames=6464 shouldClose=1
