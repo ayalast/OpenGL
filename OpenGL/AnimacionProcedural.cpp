@@ -39,10 +39,11 @@ float deltaTime = 0.0f;
 float lastFrame = 0.0f;
 
 // Variables de control de animacion
-int waveMode = 0;              // 0 = Serpenteo Horizontal, 1 = Ondulacion Vertical, 2 = Enroscamiento Helicoidal
-int firePattern = 0;           // 0 = Normal, 1 = Pulsante (Rafagas), 2 = Helicoidal (Vortice), 3 = Dispersion Ancha
-bool breatheFire = true;       // Activo por defecto
-float animSpeed = 1.0f;        // Factor de velocidad global de animacion
+int waveMode = 0;              // 0 horizontal, 1 vertical, 2 helicoidal
+int firePattern = 0;           // 0 normal, 1 rafagas, 2 vortice, 3 dispersion
+bool breatheFire = true;       // fuego activo al inicio
+float animSpeed = 1.0f;        // velocidad global de animacion
+glm::vec3 lastHeadDir = glm::vec3(0.0f, 0.0f, 1.0f); // ultima direccion valida de la cabeza
 
 // Estructuras para la simulacion
 struct Segment {
@@ -139,32 +140,29 @@ void drawCubeInstance(Shader& shader, unsigned int VAO, unsigned int texture, gl
 int main()
 {
     // Creditos e informacion del grupo
-    std::cout << "========================================================================\n";
     std::cout << "ESCUELA POLITECNICA NACIONAL\n";
     std::cout << "FACULTAD DE INGENIERIA DE SISTEMAS\n";
-    std::cout << "COMPUTACION GRAFICA - PRACTICA B2P1 - GRUPO 7\n";
-    std::cout << "========================================================================\n";
+    std::cout << "COMPUTACION GRAFICA PRACTICA B2P1 GRUPO 7\n";
     std::cout << "Integrantes:\n";
-    std::cout << "- Bryan Ayala\n";
-    std::cout << "- Juan Chugá\n";
-    std::cout << "- Ricardo Garzón\n";
-    std::cout << "- Anayomi Quishpe\n";
-    std::cout << "========================================================================\n\n";
+    std::cout << "Bryan Ayala\n";
+    std::cout << "Juan Chugá\n";
+    std::cout << "Ricardo Garzón\n";
+    std::cout << "Anayomi Quishpe\n\n";
 
     std::cout << "Controles:\n";
-    std::cout << "- [1]: Cambiar Modo de Ondulacion (Horizontal, Vertical, Enroscamiento)\n";
-    std::cout << "- [2]: Cambiar patron de fuego (Normal, Rafagas, Vortice, Dispersion)\n";
-    std::cout << "- [TECLA ARRIBA / ABAJO]: Modificar velocidad de animacion\n";
-    std::cout << "- [W, A, S, D]: Volar Camara\n";
-    std::cout << "- [SPACE / SHIFT]: Elevar / Bajar Camara\n";
-    std::cout << "- [ESC]: Cerrar aplicacion\n\n";
+    std::cout << "[1] Cambiar modo de ondulacion (Horizontal, Vertical, Enroscamiento)\n";
+    std::cout << "[2] Cambiar patron de fuego (Normal, Rafagas, Vortice, Dispersion)\n";
+    std::cout << "[TECLA ARRIBA / ABAJO] Modificar velocidad de animacion\n";
+    std::cout << "[W, A, S, D] Volar Camara\n";
+    std::cout << "[SPACE / SHIFT] Elevar / Bajar Camara\n";
+    std::cout << "[ESC] Cerrar aplicacion\n\n";
 
     if (!glfwInit()) return -1;
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
-    GLFWwindow* window = glfwCreateWindow(SCR_WIDTH, SCR_HEIGHT, "Grupo 7 - Animacion Procedural de Dragon en OpenGL", NULL, NULL);
+    GLFWwindow* window = glfwCreateWindow(SCR_WIDTH, SCR_HEIGHT, "Grupo 7 Animacion Procedural de Dragon en OpenGL", NULL, NULL);
     if (!window) {
         std::cout << "Error al crear la ventana GLFW" << std::endl;
         glfwTerminate();
@@ -188,7 +186,7 @@ int main()
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
     // Cargar Shaders
-    Shader shader("shaders/shader_b2t3_minecraft.vs", "shaders/shader_b2t3_minecraft.fs");
+    Shader shader("shaders/vertex.vs", "shaders/fragment.fs");
     shader.use();
     shader.setInt("texture1", 0);
 
@@ -197,11 +195,11 @@ int main()
     setupCubeMesh(cubeVAO, cubeVBO);
 
     // Cargar Texturas
-    unsigned int waterTex = loadTexture("textures/b2t3_water.png", true);
-    unsigned int scalesTex = loadTexture("textures/container2.png");
-    unsigned int lavaTex = loadTexture("textures/b2t3_lava.png");
-    unsigned int eyeTex = loadTexture("textures/b2t3_stone.png");
-    unsigned int hornTex = loadTexture("textures/b2t3_floor_grass_block.png");
+    unsigned int waterTex = loadTexture("textures/agua.png", true);
+    unsigned int scalesTex = loadTexture("textures/cuerpo_dragon.png");
+    unsigned int lavaTex = loadTexture("textures/fuego.png");
+    unsigned int eyeTex = loadTexture("textures/piedra.png");
+    unsigned int hornTex = loadTexture("textures/pasto.png");
 
     // Configuracion de la cadena cinematica
     const int NUM_SEGMENTS = 25;
@@ -238,11 +236,7 @@ int main()
         shader.setMat4("projection", glm::perspective(glm::radians(camera.Zoom), aspect, 0.1f, 100.0f));
         shader.setMat4("view", camera.GetViewMatrix());
 
-        // =====================================================================
-        // FORMULA 1: SIMULACION DE OLEAJE DE AGUA PROCEDURAL
-        // Ecuacion de interferencia de ondas en 2D:
-        // y(x, z, t) = A * sin(kx * x + w * t) * cos(kz * z + w * t)
-        // =====================================================================
+        // Oleaje de agua procedural con seno y coseno
         for (int z = -12; z <= 12; ++z) {
             for (int x = -12; x <= 12; ++x) {
                 float timeFactor = currentFrame * 1.5f;
@@ -253,13 +247,7 @@ int main()
             }
         }
 
-        // =====================================================================
-        // FORMULA 2: TRAYECTORIA PROCEDURAL EN 3D DE LA CABEZA (Lissajous)
-        // Curva parametrica tridimensional en 8:
-        // x(t) = Ax * sin(wx * t)
-        // y(t) = By + Ay * sin(wy * t)
-        // z(t) = Az * cos(wz * t)
-        // =====================================================================
+        // Trayectoria procedural de la cabeza
         float t = currentFrame * animSpeed;
         glm::vec3 targetPos;
 
@@ -282,12 +270,17 @@ int main()
         body[0].prevPosition = body[0].position;
         body[0].position = targetPos;
 
-        // =====================================================================
-        // FORMULA 3: CADENA CINEMATICA (RESTRICCION DE DISTANCIA FIJA)
-        // Cada nodo i sigue al nodo i-1 manteniendo una distancia constante 'd':
-        // p_i = p_{i-1} - (u_dir * d)
-        // donde u_dir es el vector de direccion normalizado entre p_i y p_{i-1}.
-        // =====================================================================
+        // Direccion de la cabeza sin normalizar vector nulo
+        {
+            glm::vec3 headDelta = body[0].position - body[0].prevPosition;
+            float headDeltaLen = glm::length(headDelta);
+            if (headDeltaLen > 0.0001f) {
+                lastHeadDir = headDelta / headDeltaLen;
+            }
+            body[0].direction = lastHeadDir;
+        }
+
+        // Cadena cinematica con distancia fija
         for (int i = 1; i < NUM_SEGMENTS; ++i) {
             body[i].prevPosition = body[i].position;
             glm::vec3 toParent = body[i - 1].position - body[i].position;
@@ -299,38 +292,33 @@ int main()
             }
         }
 
-        // 4. Dibujado de los segmentos del dragon
+        // Dibujado de los segmentos del dragon
         for (int i = 0; i < NUM_SEGMENTS; ++i) {
-            // =================================================================
-            // FORMULA 4: ADELGAZAMIENTO UNIFORME (TAPERING PROCEDURAL)
-            // Escala decreciente de los segmentos desde la cabeza hasta la cola:
-            // scale_i = 1.0 - (i / N) * 0.75
-            // =================================================================
+            // Adelgazamiento uniforme hacia la cola
             float scaleMultiplier = 1.0f - (static_cast<float>(i) / static_cast<float>(NUM_SEGMENTS)) * 0.75f;
             glm::vec3 segmentScale(1.0f * scaleMultiplier);
 
-            glm::vec3 dir = (i == 0) ? glm::normalize(body[0].position - body[0].prevPosition) : body[i].direction;
-            if (glm::length(dir) < 0.001f) dir = glm::vec3(0.0f, 0.0f, 1.0f);
+            glm::vec3 dir = (i == 0) ? lastHeadDir : body[i].direction;
+            float dirLen = glm::length(dir);
+            if (dirLen < 0.0001f || std::isnan(dirLen)) {
+                dir = glm::vec3(0.0f, 0.0f, 1.0f);
+            } else {
+                dir = dir / dirLen;
+            }
 
-            // =================================================================
-            // FORMULA 5: ALINEACION DE ORIENTACION EN BASE A VELOCIDAD
-            // Calculo de los angulos locales yaw (giro) y pitch (inclinacion):
-            // yaw = atan2(dir_x, dir_z)
-            // pitch = -asin(dir_y)
-            // =================================================================
+            // Orientacion yaw y pitch segun la direccion
             float yaw = std::atan2(dir.x, dir.z);
-            float pitch = -std::asin(dir.y);
+            float dirY = glm::clamp(dir.y, -1.0f, 1.0f);
+            float pitch = -std::asin(dirY);
             float roll = 0.0f;
 
             glm::vec3 renderPos = body[i].position;
-            glm::vec3 right = glm::normalize(glm::cross(dir, glm::vec3(0.0f, 1.0f, 0.0f)));
-            if (glm::isnan(right.x) || glm::isnan(right.y) || glm::isnan(right.z)) right = glm::vec3(1.0f, 0.0f, 0.0f);
+            glm::vec3 right = glm::cross(dir, glm::vec3(0.0f, 1.0f, 0.0f));
+            float rightLen = glm::length(right);
+            if (rightLen < 0.0001f || std::isnan(rightLen)) right = glm::vec3(1.0f, 0.0f, 0.0f);
+            else right = right / rightLen;
 
-            // =================================================================
-            // FORMULA 6: PROPAGACION DE ONDAS SECUNDARIAS
-            // Desplazamiento ondulante sinusoidal del cuerpo:
-            // wave_i = sin(w_wave * t - i * phi) * A_wave
-            // =================================================================
+            // Onda de nado con seno
             float wave = std::sin(t * 6.0f - static_cast<float>(i) * 0.4f) * 0.28f * scaleMultiplier;
 
             if (waveMode == 0) {
@@ -359,11 +347,7 @@ int main()
                 glBindVertexArray(cubeVAO);
                 glDrawArrays(GL_TRIANGLES, 0, 36);
 
-                // =============================================================
-                // FORMULA 7: PARPADEO PROCEDURAL DE LOS OJOS
-                // Factor de escala vertical en Y:
-                // scale_Y = |sin(progress * pi + pi/2)| en el intervalo del parpadeo
-                // =============================================================
+                // Parpadeo procedural de los ojos
                 float blinkPeriod = 3.5f;
                 float blinkDuration = 0.15f;
                 float blinkTimer = std::fmod(currentFrame, blinkPeriod);
@@ -375,7 +359,7 @@ int main()
                     if (blinkScaleY < 0.05f) blinkScaleY = 0.05f;
                 }
 
-                // Ojos (Anclados jerarquicamente en la cara frontal)
+                // Ojos anclados a la cara
                 // Izquierdo
                 glm::mat4 eyeModelL = headModel;
                 eyeModelL = glm::translate(eyeModelL, glm::vec3(-0.3f, 0.2f, 0.655f)); 
@@ -393,7 +377,7 @@ int main()
                 shader.setVec3("tintColor", glm::vec3(1.0f, 0.0f, 0.0f));
                 glDrawArrays(GL_TRIANGLES, 0, 36);
 
-                // Cuernos (Anclados jerarquicamente)
+                // Cuernos anclados a la cabeza
                 // Izquierdo
                 glm::mat4 hornModelL = headModel;
                 hornModelL = glm::translate(hornModelL, glm::vec3(-0.35f, 0.75f, -0.2f));
@@ -432,20 +416,33 @@ int main()
             }
         }
 
-        // 5. Emision de particulas de fuego
+        // Emision de particulas de fuego
         bool emitFireThisFrame = breatheFire;
         
         if (firePattern == 1) {
             emitFireThisFrame = (std::fmod(currentFrame, 0.6f) < 0.3f);
         }
 
-        if (emitFireThisFrame && animSpeed > 0.01f) {
-            glm::vec3 headDir = (body[0].position - body[0].prevPosition);
-            if (glm::length(headDir) < 0.001f) headDir = glm::vec3(0.0f, 0.0f, 1.0f);
-            headDir = glm::normalize(headDir);
+        // Emite fuego aunque la cabeza casi no se mueva
+        if (emitFireThisFrame) {
+            glm::vec3 headDir = lastHeadDir;
+            float headDirLen = glm::length(headDir);
+            if (headDirLen < 0.0001f || std::isnan(headDirLen)) headDir = glm::vec3(0.0f, 0.0f, 1.0f);
+            else headDir = headDir / headDirLen;
 
-            glm::vec3 rightVec = glm::normalize(glm::cross(headDir, glm::vec3(0.0f, 1.0f, 0.0f)));
-            if (glm::isnan(rightVec.x) || glm::isnan(rightVec.y) || glm::isnan(rightVec.z)) rightVec = glm::vec3(1.0f, 0.0f, 0.0f);
+            // Velocidad de la cabeza para arrastrar el fuego
+            float dtSafe = (deltaTime > 0.0001f) ? deltaTime : 0.016f;
+            glm::vec3 headVelocity = (body[0].position - body[0].prevPosition) / dtSafe;
+
+            glm::vec3 rightVec = glm::cross(headDir, glm::vec3(0.0f, 1.0f, 0.0f));
+            float rightLen = glm::length(rightVec);
+            if (rightLen < 0.0001f || std::isnan(rightLen)) rightVec = glm::vec3(1.0f, 0.0f, 0.0f);
+            else rightVec = rightVec / rightLen;
+
+            glm::vec3 upVec = glm::cross(rightVec, headDir);
+            float upLen = glm::length(upVec);
+            if (upLen < 0.0001f || std::isnan(upLen)) upVec = glm::vec3(0.0f, 1.0f, 0.0f);
+            else upVec = upVec / upLen;
 
             float waveVal = std::sin(t * 6.0f) * 0.28f;
             glm::vec3 headRenderPos = body[0].position;
@@ -454,27 +451,43 @@ int main()
             } else if (waveMode == 1) {
                 headRenderPos.y += waveVal;
             }
-            
-            glm::vec3 mouthPos = headRenderPos + headDir * 0.8f;
 
-            int particlesToEmit = 3;
+            // Posicion de la boca al frente y abajo
+            glm::vec3 mouthPos = headRenderPos + headDir * 0.52f - upVec * 0.34f;
+
+            int particlesToEmit = 4;
             for (int k = 0; k < particlesToEmit; ++k) {
                 if (particles.size() < MAX_PARTICLES) {
                     Particle p;
-                    p.position = mouthPos;
+                    // Nace cerca de la boca con dispersion
+                    float jx = (static_cast<float>(rand() % 100) / 100.0f - 0.5f) * 0.12f;
+                    float jy = (static_cast<float>(rand() % 100) / 100.0f - 0.5f) * 0.08f;
+                    p.position = mouthPos + rightVec * jx - upVec * (0.02f + jy);
+
                     float angle1 = static_cast<float>(rand() % 100) / 100.0f * 6.28f;
-                    
-                    float spread = 0.35f;
+                    float spread = 0.55f;
                     if (firePattern == 3) {
-                        spread = 0.75f;
+                        spread = 0.95f;
                     }
 
-                    p.velocity = headDir * 4.0f + rightVec * std::sin(angle1) * spread + glm::vec3(0.0f, 1.2f, 0.0f) * std::cos(angle1) * spread;
+                    // Empuje frontal variable de la llama
+                    float forwardPush = 1.2f + (static_cast<float>(rand() % 100) / 100.0f) * 2.8f;
+                    if ((rand() % 100) < 40) {
+                        forwardPush = -0.4f - (static_cast<float>(rand() % 100) / 100.0f) * 1.4f;
+                    }
 
-                    // Vortice helicoidal (patron 2)
+                    float sidePush = std::sin(angle1) * spread;
+                    float liftPush = 0.35f + std::cos(angle1) * spread * 0.65f;
+
+                    p.velocity = headVelocity
+                        + headDir * forwardPush
+                        + rightVec * sidePush
+                        + upVec * liftPush;
+
+                    // Vortice helicoidal patron 2
                     if (firePattern == 2) {
                         float theta = currentFrame * 22.0f + static_cast<float>(k) * 2.0f;
-                        p.velocity += (rightVec * std::sin(theta) + glm::vec3(0.0f, 1.0f, 0.0f) * std::cos(theta)) * 1.8f;
+                        p.velocity += (rightVec * std::sin(theta) + upVec * std::cos(theta)) * 1.8f;
                     }
 
                     p.color = glm::vec3(1.0f, 0.8f + (rand() % 20) / 100.0f, 0.0f);
@@ -585,26 +598,26 @@ void key_callback(GLFWwindow* window, int key, int scancode, int action, int mod
     if (action == GLFW_PRESS) {
         if (key == GLFW_KEY_1) {
             waveMode = (waveMode + 1) % 3;
-            if (waveMode == 0) std::cout << "[INFO] Modo Onda: Serpenteo Horizontal\n";
-            else if (waveMode == 1) std::cout << "[INFO] Modo Onda: Undulacion Vertical\n";
-            else if (waveMode == 2) std::cout << "[INFO] Modo Onda: Enroscamiento Helicoidal\n";
+            if (waveMode == 0) std::cout << "[INFO] Modo Onda Serpenteo Horizontal\n";
+            else if (waveMode == 1) std::cout << "[INFO] Modo Onda Undulacion Vertical\n";
+            else if (waveMode == 2) std::cout << "[INFO] Modo Onda Enroscamiento Helicoidal\n";
         }
         if (key == GLFW_KEY_2) {
             firePattern = (firePattern + 1) % 4;
-            if (firePattern == 0) std::cout << "[INFO] Patron Fuego: Lanzallamas Normal\n";
-            else if (firePattern == 1) std::cout << "[INFO] Patron Fuego: Llama Pulsante (Rafagas)\n";
-            else if (firePattern == 2) std::cout << "[INFO] Patron Fuego: Fuego Helicoidal (Vortice)\n";
-            else if (firePattern == 3) std::cout << "[INFO] Patron Fuego: Llama de Dispersion Ancha\n";
+            if (firePattern == 0) std::cout << "[INFO] Patron Fuego Lanzallamas Normal\n";
+            else if (firePattern == 1) std::cout << "[INFO] Patron Fuego Llama Pulsante (Rafagas)\n";
+            else if (firePattern == 2) std::cout << "[INFO] Patron Fuego Fuego Helicoidal (Vortice)\n";
+            else if (firePattern == 3) std::cout << "[INFO] Patron Fuego Llama de Dispersion Ancha\n";
         }
         if (key == GLFW_KEY_UP) {
             animSpeed += 0.25f;
             if (animSpeed > 3.0f) animSpeed = 3.0f;
-            std::cout << "[INFO] Velocidad animacion: " << animSpeed << "x\n";
+            std::cout << "[INFO] Velocidad animacion " << animSpeed << "x\n";
         }
         if (key == GLFW_KEY_DOWN) {
             animSpeed -= 0.25f;
             if (animSpeed < 0.0f) animSpeed = 0.0f;
-            std::cout << "[INFO] Velocidad animacion: " << animSpeed << "x\n";
+            std::cout << "[INFO] Velocidad animacion " << animSpeed << "x\n";
         }
     }
 }

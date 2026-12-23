@@ -163,81 +163,19 @@
     <IntDir>$(ProjectDir)$(Platform)\$(Configuration)\</IntDir>
   </PropertyGroup>
   <ItemGroup>
-    <ClCompile Include="Tarea_B2T4.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-    </ClCompile>
-    <ClCompile Include="C3_Exercise_16_Load3DModel_Task1.cpp" />
-    <None Include="C3_Exercise_16_Load3DModel_Task2.cpp" />
-    <None Include="C3_Exercise_16_Load3DModel_Task3.cpp" />
-    <None Include="C3_Exercise_15_LCaster_Task1.cpp" />
-    <None Include="C3_Exercise_15_LCaster_Task2.cpp" />
-    <None Include="C3_Exercise_15_LCaster_Task3.cpp" />
-    <None Include="C3_Exercise_15_LCaster_Task4.cpp" />
-    <ClCompile Include="C3_Exercise_15_LCaster_Task5.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-    </ClCompile>
-    <None Include="C3_Exercise_15_LCaster_Task5_plus.cpp" />
+    <ClCompile Include="CriptaDelTerror.cpp" />
     <ClCompile Include="..\OpenGL_Stuff\Library\glad.c" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="shaders\shader_exercise16_mloading.vs" />
-    <None Include="shaders\shader_exercise16_mloading.fs" />
-    <None Include="shaders\shader_exercise15_lightcube.vs" />
-    <None Include="shaders\shader_exercise15_lightcube.fs" />
-    <None Include="shaders\shader_exercise15t1_casters.vs" />
-    <None Include="shaders\shader_exercise15t1_casters.fs" />
-    <None Include="shaders\shader_exercise15t2_casters.vs" />
-    <None Include="shaders\shader_exercise15t2_casters.fs" />
-    <None Include="shaders\shader_exercise15t3_casters.vs" />
-    <None Include="shaders\shader_exercise15t3_casters.fs" />
-    <None Include="shaders\shader_exercise15t4_casters.vs" />
-    <None Include="shaders\shader_exercise15t4_casters.fs" />
-    <None Include="shaders\shader_exercise15t5_casters.vs" />
-    <None Include="shaders\shader_exercise15t5_casters.fs" />
-    <None Include="shaders\shader_exercise14_lightcube.vs" />
-    <None Include="shaders\shader_exercise14_lightcube.fs" />
-    <None Include="shaders\shader_exercise14t1_materials.vs" />
-    <None Include="shaders\shader_exercise14t1_materials.fs" />
-    <None Include="shaders\shader_exercise14t2_materials.vs" />
-    <None Include="shaders\shader_exercise14t2_materials.fs" />
-    <None Include="shaders\shader_exercise14t3_materials.vs" />
-    <None Include="shaders\shader_exercise14t3_materials.fs" />
-    <None Include="shaders\shader_exercise14t4_materials.vs" />
-    <None Include="shaders\shader_exercise14t4_materials.fs" />
+    <None Include="shaders\shader_cripta.vs" />
+    <None Include="shaders\shader_cripta.fs" />
   </ItemGroup>
   <ItemGroup>
-    <Image Include="textures\awesomeface.png" />
-    <Image Include="textures\container.jpg" />
-    <Image Include="textures\container2.png" />
-    <Image Include="textures\container2_specular.png" />
-    <Image Include="textures\matrix.jpg" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="..\OpenGL_Stuff\include\learnopengl\camera.h" />
-    <ClInclude Include="..\OpenGL_Stuff\include\learnopengl\mesh.h" />
-    <ClInclude Include="..\OpenGL_Stuff\include\learnopengl\model.h" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="..\..\..\Users\ASUS ROG\Downloads\C3 PREN 32 1BasicLighting-20260623\shaders\shader_exercise13t2_colors.fs" />
-    <None Include="..\..\..\Users\ASUS ROG\Downloads\C3 PREN 32 1BasicLighting-20260623\shaders\shader_exercise13t2_colors.vs" />
-    <None Include="..\..\..\Users\ASUS ROG\Downloads\C3 PREN 32 1BasicLighting-20260623\shaders\shader_exercise13t3_colors.fs" />
-    <None Include="..\..\..\Users\ASUS ROG\Downloads\C3 PREN 32 1BasicLighting-20260623\shaders\shader_exercise13t3_colors.vs" />
-    <None Include="..\..\..\Users\ASUS ROG\Downloads\C3 PREN 32 1BasicLighting-20260623\shaders\shader_exercise13_lightcube.fs" />
-    <None Include="..\..\..\Users\ASUS ROG\Downloads\C3 PREN 32 1BasicLighting-20260623\shaders\shader_exercise13_lightcube.vs" />
-    <None Include="shaders\shader_b2t3_minecraft.vs" />
-    <None Include="shaders\shader_b2t3_minecraft.fs" />
-  </ItemGroup>
-  <ItemGroup>
-    <Image Include="textures\b2t3_model_fry_texture3.png" />
-    <Image Include="textures\b2t3_model_homer_texture7.png" />
-    <Image Include="textures\b2t3_floor_custom_minecraft_block.png" />
-    <Image Include="textures\b2t3_floor_custom_papercraft_clean.png" />
+    <None Include="textures\agua.png" />
+    <None Include="textures\cuerpo_dragon.png" />
+    <None Include="textures\fuego.png" />
+    <None Include="textures\piedra.png" />
+    <None Include="textures\pasto.png" />
   </ItemGroup>
 </Project>
 
